@@ -1,6 +1,18 @@
 import { Translations } from '../types';
 
 const arTranslations: Translations = {
+  'alignment.title': 'المحاذاة والتوزيع',
+  'alignment.alignLeft': 'محاذاة لليسار',
+  'alignment.alignHorizontalCenter': 'توسيط أفقي',
+  'alignment.alignRight': 'محاذاة لليمين',
+  'alignment.alignTop': 'محاذاة للأعلى',
+  'alignment.alignVerticalCenter': 'توسيط عمودي',
+  'alignment.alignBottom': 'محاذاة للأسفل',
+  'alignment.distributeHorizontal': 'توزيع أفقي',
+  'alignment.distributeVertical': 'توزيع عمودي',
+  'alignment.ungroupToDistribute': 'فك تجميع العناصر قبل توزيعها',
+  'alignment.distributeMinimum': 'حدد ثلاثة عناصر على الأقل لتوزيعها',
+
   // Toolbar items
   'toolbar.hand': 'اليد — H',
   'toolbar.selection': 'التحديد — V',

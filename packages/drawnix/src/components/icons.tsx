@@ -4,6 +4,14 @@ export const createIcon = (svg: React.ReactNode) => {
   return svg;
 };
 
+export const AlignmentIcon = createIcon(
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <path d="M4 3v18" />
+    <rect x="7" y="5" width="13" height="5" rx="1" />
+    <rect x="7" y="14" width="8" height="5" rx="1" />
+  </svg>
+);
+
 export const HandIcon = createIcon(
   <svg viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
     <g id="Hand" stroke="none" fill="currentColor">

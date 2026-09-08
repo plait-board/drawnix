@@ -1,6 +1,18 @@
 import { Translations } from '../types';
 
 const zhTranslations: Translations = {
+  'alignment.title': '对齐与分布',
+  'alignment.alignLeft': '左对齐',
+  'alignment.alignHorizontalCenter': '水平居中',
+  'alignment.alignRight': '右对齐',
+  'alignment.alignTop': '顶对齐',
+  'alignment.alignVerticalCenter': '垂直居中',
+  'alignment.alignBottom': '底对齐',
+  'alignment.distributeHorizontal': '横向均匀分布',
+  'alignment.distributeVertical': '纵向均匀分布',
+  'alignment.ungroupToDistribute': '请先取消组合再进行均匀分布',
+  'alignment.distributeMinimum': '至少选择三个对象才能均匀分布',
+
   // Toolbar items
   'toolbar.hand': '手形工具 — H',
   'toolbar.selection': '选择 — V',

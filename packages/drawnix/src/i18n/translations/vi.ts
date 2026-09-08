@@ -1,6 +1,18 @@
 import { Translations } from '../types';
 
 const viTranslations: Translations = {
+  'alignment.title': 'Căn chỉnh và phân bố',
+  'alignment.alignLeft': 'Căn trái',
+  'alignment.alignHorizontalCenter': 'Căn giữa theo chiều ngang',
+  'alignment.alignRight': 'Căn phải',
+  'alignment.alignTop': 'Căn trên',
+  'alignment.alignVerticalCenter': 'Căn giữa theo chiều dọc',
+  'alignment.alignBottom': 'Căn dưới',
+  'alignment.distributeHorizontal': 'Phân bố đều theo chiều ngang',
+  'alignment.distributeVertical': 'Phân bố đều theo chiều dọc',
+  'alignment.ungroupToDistribute': 'Bỏ nhóm các đối tượng trước khi phân bố',
+  'alignment.distributeMinimum': 'Chọn ít nhất ba đối tượng để phân bố',
+
   // Toolbar items
   'toolbar.hand': 'Kéo — H',
   'toolbar.selection': 'Chọn — V',

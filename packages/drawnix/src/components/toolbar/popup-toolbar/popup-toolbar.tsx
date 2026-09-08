@@ -15,7 +15,7 @@ import {
 } from '@plait/core';
 import { useEffect, useRef, useState } from 'react';
 import { useBoard } from '@plait-board/react-board';
-import { flip, offset, useFloating } from '@floating-ui/react';
+import { flip, offset, shift, useFloating } from '@floating-ui/react';
 import { Island } from '../../island';
 import classNames from 'classnames';
 import { useI18n } from '../../../i18n';
@@ -42,6 +42,7 @@ import { Freehand } from '../../../plugins/freehand/type';
 import { PopupLinkButton } from './link-button';
 import { ArrowMarkButton } from './arrow-mark-button';
 import { MoreOptionsButton } from './more-options-button';
+import { AlignmentButton } from './alignment-button';
 
 export const PopupToolbar = () => {
   const board = useBoard();
@@ -54,7 +55,7 @@ export const PopupToolbar = () => {
   const { viewport, selection, children } = board;
   const { refs, floatingStyles } = useFloating({
     placement: 'right-start',
-    middleware: [offset(32), flip()],
+    middleware: [offset(32), flip(), shift({ padding: 8, crossAxis: true })],
   });
   let state: {
     fill: string | undefined;
@@ -229,6 +230,7 @@ export const PopupToolbar = () => {
                 <ArrowMarkButton board={board} key={5} end={'target'} endProperty={state.target} />
               </>
             )}
+            <AlignmentButton board={board} />
             <MoreOptionsButton board={board} key={6} />
           </Stack.Row>
         </Island>
