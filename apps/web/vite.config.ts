@@ -7,7 +7,7 @@ export default defineConfig({
   root: __dirname,
   cacheDir: '../../node_modules/.vite/apps/web',
 
-  // 关键：匹配 GitHub Pages 项目页路径
+  // 关键：匹配 https://PC267.github.io/drawnix/
   base: '/drawnix/',
 
   server: {
