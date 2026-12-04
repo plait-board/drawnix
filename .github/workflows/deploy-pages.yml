@@ -2,8 +2,8 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [develop]   # 如果你使用 main 分支，请改为 main
-  workflow_dispatch:       # 允许在 Actions 页面手动触发
+    branches: [develop]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -35,12 +35,15 @@ jobs:
 
       - name: Build web app
         run: npm run build:web
-        # 如果项目中没有 build:web 脚本，可以使用: npx nx build web
+
+      # 👇 方案 B 的核心：把 index.html 复制为 404.html
+      - name: Create SPA fallback (404.html)
+        run: cp dist/apps/web/index.html dist/apps/web/404.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/apps/web   # Drawnix 构建产物目录
+          path: dist/apps/web
 
       - name: Deploy to GitHub Pages
         id: deployment
