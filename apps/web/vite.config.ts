@@ -7,6 +7,9 @@ export default defineConfig({
   root: __dirname,
   cacheDir: '../../node_modules/.vite/apps/web',
 
+  // 关键：匹配 https://PC267.github.io/drawnix/
+  base: '/drawnix/',
+
   server: {
     port: 7200,
     host: 'localhost',
@@ -18,11 +21,6 @@ export default defineConfig({
   },
 
   plugins: [react(), nxViteTsPaths()],
-
-  // Uncomment this if you are using workers.
-  // worker: {
-  //  plugins: [ nxViteTsPaths() ],
-  // },
 
   build: {
     outDir: '../../dist/apps/web',

@@ -97,7 +97,7 @@ drawnix/
 
 ## Try It Out
 
-*https://drawnix.com* is the minimal application of *drawnix*.
+*(https://pc267.github.io/drawnix/)* is the minimal application of *drawnix*.
 
 I will be iterating frequently on *drawnix.com* until the release of the *Dawn* version.
 
