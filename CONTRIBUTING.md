@@ -23,6 +23,11 @@ npm ci
 npm run start
 ```
 
+Git checks out text files with LF line endings. If an existing checkout still
+has CRLF files, work from a fresh clone in a new directory. Keep the old copy
+until you have moved any local commits and uncommitted or untracked files you
+want to keep.
+
 Before opening a pull request, run the checks that apply to your change:
 
 ```bash
