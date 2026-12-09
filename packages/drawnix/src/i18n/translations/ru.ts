@@ -1,6 +1,18 @@
 import { Translations } from '../types';
 
 const ruTranslations: Translations = {
+  'alignment.title': 'Выравнивание и распределение',
+  'alignment.alignLeft': 'По левому краю',
+  'alignment.alignHorizontalCenter': 'По центру по горизонтали',
+  'alignment.alignRight': 'По правому краю',
+  'alignment.alignTop': 'По верхнему краю',
+  'alignment.alignVerticalCenter': 'По центру по вертикали',
+  'alignment.alignBottom': 'По нижнему краю',
+  'alignment.distributeHorizontal': 'Распределить по горизонтали',
+  'alignment.distributeVertical': 'Распределить по вертикали',
+  'alignment.ungroupToDistribute': 'Разгруппируйте объекты перед распределением',
+  'alignment.distributeMinimum': 'Выберите не менее трёх объектов для распределения',
+
   // Toolbar items
   'toolbar.hand': 'Рука — H',
   'toolbar.selection': 'Выделение — V',

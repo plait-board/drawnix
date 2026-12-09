@@ -1,6 +1,18 @@
 import { Translations } from '../types';
 
 const enTranslations: Translations = {
+  'alignment.title': 'Align and distribute',
+  'alignment.alignLeft': 'Align left',
+  'alignment.alignHorizontalCenter': 'Align horizontal centers',
+  'alignment.alignRight': 'Align right',
+  'alignment.alignTop': 'Align top',
+  'alignment.alignVerticalCenter': 'Align vertical centers',
+  'alignment.alignBottom': 'Align bottom',
+  'alignment.distributeHorizontal': 'Distribute horizontally',
+  'alignment.distributeVertical': 'Distribute vertically',
+  'alignment.ungroupToDistribute': 'Ungroup objects before distributing',
+  'alignment.distributeMinimum': 'Select at least three objects to distribute',
+
   // Toolbar items
   'toolbar.hand': 'Hand — H',
   'toolbar.selection': 'Selection — V',

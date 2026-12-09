@@ -1,3 +1,9 @@
+.drawnix .alignment-menu .menu-item:disabled {
+    opacity: 0.45;
+    cursor: default;
+    background-color: transparent;
+}
+
 .popup-toolbar {
     .popup-font-size {
         height: var(--lg-button-size);

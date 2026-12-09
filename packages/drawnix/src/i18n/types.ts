@@ -5,6 +5,18 @@ export type Language = 'zh' | 'en' | 'ru' | 'ar' | 'vi';
 
 // Define translation keys and their corresponding values
 export interface Translations {
+  'alignment.title': string;
+  'alignment.alignLeft': string;
+  'alignment.alignHorizontalCenter': string;
+  'alignment.alignRight': string;
+  'alignment.alignTop': string;
+  'alignment.alignVerticalCenter': string;
+  'alignment.alignBottom': string;
+  'alignment.distributeHorizontal': string;
+  'alignment.distributeVertical': string;
+  'alignment.ungroupToDistribute': string;
+  'alignment.distributeMinimum': string;
+
   // Toolbar items
   'toolbar.hand': string;
   'toolbar.selection': string;
