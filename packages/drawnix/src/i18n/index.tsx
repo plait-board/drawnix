@@ -5,6 +5,7 @@ import {
   ruTranslations,
   arTranslations,
   viTranslations,
+  ptBRTranslations,
 } from './translations';
 import { Language, Translations, I18nContextType, I18nProviderProps } from './types';
 
@@ -18,6 +19,7 @@ const translations: Record<Language, Translations> = {
   ru: ruTranslations,
   ar: arTranslations,
   vi: viTranslations,
+  'pt-BR': ptBRTranslations,
 };
 
 // Create the context
