@@ -9,7 +9,39 @@ import {
 } from './translations';
 import { Language, Translations, I18nContextType, I18nProviderProps } from './types';
 
-const DEFAULT_LANGUAGE: Language = 'zh';
+const SUPPORTED_LANGUAGES: Language[] = ['zh', 'en', 'ru', 'ar', 'vi', 'pt-BR'];
+
+/**
+ * Pick the best supported language for a list of BCP 47 tags, as reported
+ * by `navigator.languages`. An exact tag wins first ('pt-BR'), then the
+ * primary subtag ('pt-PT' still gets Brazilian Portuguese, 'en-US' gets
+ * English). Anything unsupported falls back to English, so a first-time
+ * visitor never lands on a language they cannot read.
+ */
+export const detectLanguage = (candidates?: readonly string[]): Language => {
+  const tags =
+    candidates ??
+    (typeof navigator !== 'undefined'
+      ? navigator.languages?.length
+        ? navigator.languages
+        : [navigator.language]
+      : []);
+  for (const tag of tags) {
+    if (!tag) continue;
+    const exact = SUPPORTED_LANGUAGES.find(
+      (language) => language.toLowerCase() === tag.toLowerCase()
+    );
+    if (exact) return exact;
+    const primary = tag.split('-')[0].toLowerCase();
+    const byPrimary = SUPPORTED_LANGUAGES.find(
+      (language) => language.split('-')[0].toLowerCase() === primary
+    );
+    if (byPrimary) return byPrimary;
+  }
+  return 'en';
+};
+
+const DEFAULT_LANGUAGE: Language = detectLanguage();
 const boardLanguageMap = new WeakMap<object, Language>();
 
 // Translation data
