@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Drawnix, DrawnixToolState } from '@drawnix/drawnix';
+import { Drawnix, DrawnixToolState, detectLanguage } from '@drawnix/drawnix';
 import { PlaitElement, PlaitTheme, Viewport } from '@plait/core';
 import localforage from 'localforage';
 
@@ -31,7 +31,7 @@ export function App() {
   const [value, setValue] = useState<AppValue>({ children: [] });
   const [initialToolState, setInitialToolState] = useState<Partial<DrawnixToolState>>();
   const [preference, setPreference] = useState<MainBoardPreference>({
-    language: 'zh',
+    language: detectLanguage(),
     copyTransparent: false,
     exportTransparent: false,
   });
