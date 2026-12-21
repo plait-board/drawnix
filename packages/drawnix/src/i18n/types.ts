@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 
 // Define supported languages
-export type Language = 'zh' | 'en' | 'ru' | 'ar' | 'vi' | 'pt-BR';
+export type Language = 'zh' | 'en' | 'ru' | 'ar' | 'vi';
 
 // Define translation keys and their corresponding values
 export interface Translations {
@@ -86,7 +86,6 @@ export interface Translations {
   'language.russian': string;
   'language.arabic': string;
   'language.vietnamese': string;
-  'language.portuguese': string;
 
   // Menu items
   'menu.open': string;

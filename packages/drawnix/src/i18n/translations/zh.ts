@@ -83,7 +83,6 @@ const zhTranslations: Translations = {
   'language.russian': 'Русский',
   'language.arabic': 'عربي',
   'language.vietnamese': 'Tiếng Việt',
-  'language.portuguese': 'Português (Brasil)',
   // Menu items
   'menu.open': '打开',
   'menu.saveFile': '保存到当前文件',

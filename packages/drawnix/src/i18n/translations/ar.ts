@@ -74,7 +74,6 @@ const arTranslations: Translations = {
   'language.russian': 'Русский',
   'language.arabic': 'عربي',
   'language.vietnamese': 'Tiếng Việt',
-  'language.portuguese': 'Português (Brasil)',
   'general.copyToClipboard': 'نسخ إلى الحافظة',
   'general.copyToClipboard.svg': 'SVG',
   'general.copyToClipboard.png': 'PNG',

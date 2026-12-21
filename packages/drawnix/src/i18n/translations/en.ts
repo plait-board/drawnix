@@ -81,7 +81,6 @@ const enTranslations: Translations = {
   'language.russian': 'Русский',
   'language.arabic': 'عربي',
   'language.vietnamese': 'Tiếng Việt',
-  'language.portuguese': 'Português (Brasil)',
   // Menu items
   'menu.open': 'Open',
   'menu.saveFile': 'Save to current file',

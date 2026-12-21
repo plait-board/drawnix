@@ -82,7 +82,6 @@ const ruTranslations: Translations = {
   'language.russian': 'Русский',
   'language.arabic': 'عربي',
   'language.vietnamese': 'Tiếng Việt',
-  'language.portuguese': 'Português (Brasil)',
 
   // Menu items
   'menu.open': 'Открыть',
