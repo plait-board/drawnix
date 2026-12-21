@@ -5,18 +5,17 @@ import {
   ruTranslations,
   arTranslations,
   viTranslations,
-  ptBRTranslations,
 } from './translations';
 import { Language, Translations, I18nContextType, I18nProviderProps } from './types';
 
-const SUPPORTED_LANGUAGES: Language[] = ['zh', 'en', 'ru', 'ar', 'vi', 'pt-BR'];
+const SUPPORTED_LANGUAGES: Language[] = ['zh', 'en', 'ru', 'ar', 'vi'];
 
 /**
  * Pick the best supported language for a list of BCP 47 tags, as reported
- * by `navigator.languages`. An exact tag wins first ('pt-BR'), then the
- * primary subtag ('pt-PT' still gets Brazilian Portuguese, 'en-US' gets
- * English). Anything unsupported falls back to English, so a first-time
- * visitor never lands on a language they cannot read.
+ * by `navigator.languages`. An exact tag wins first, then the primary
+ * subtag ('en-US' gets English, 'zh-CN' gets Chinese). Anything
+ * unsupported falls back to English, so a first-time visitor never lands
+ * on a language they cannot read.
  */
 export const detectLanguage = (candidates?: readonly string[]): Language => {
   const tags =
@@ -51,7 +50,6 @@ const translations: Record<Language, Translations> = {
   ru: ruTranslations,
   ar: arTranslations,
   vi: viTranslations,
-  'pt-BR': ptBRTranslations,
 };
 
 // Create the context

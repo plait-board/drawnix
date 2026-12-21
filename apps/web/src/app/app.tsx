@@ -9,7 +9,7 @@ type AppValue = {
   theme?: PlaitTheme;
 };
 
-type Language = 'zh' | 'en' | 'ru' | 'ar' | 'vi' | 'pt-BR';
+type Language = 'zh' | 'en' | 'ru' | 'ar' | 'vi';
 
 type MainBoardPreference = {
   language: Language;

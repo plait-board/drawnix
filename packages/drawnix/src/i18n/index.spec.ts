@@ -26,12 +26,11 @@ describe('i18nInsidePlaitHook', () => {
 
 describe('detectLanguage', () => {
   it('matches an exact supported tag', () => {
-    expect(detectLanguage(['pt-BR'])).toBe('pt-BR');
+    expect(detectLanguage(['vi'])).toBe('vi');
     expect(detectLanguage(['zh-CN'])).toBe('zh');
   });
 
   it('falls back to the primary subtag', () => {
-    expect(detectLanguage(['pt-PT'])).toBe('pt-BR');
     expect(detectLanguage(['en-US'])).toBe('en');
     expect(detectLanguage(['ru-RU'])).toBe('ru');
   });
