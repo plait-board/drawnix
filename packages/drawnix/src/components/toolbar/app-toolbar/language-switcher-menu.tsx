@@ -72,6 +72,15 @@ export const LanguageSwitcherMenu = () => {
           >
             {t('language.vietnamese')}
           </MenuItem>
+          <MenuItem
+            onSelect={() => {
+              setLanguage('pt-BR');
+            }}
+            aria-label={t('language.portuguese')}
+            selected={language === 'pt-BR'}
+          >
+            {t('language.portuguese')}
+          </MenuItem>
         </Menu>
       }
       aria-label={t('language.switcher')}
