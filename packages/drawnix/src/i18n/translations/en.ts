@@ -141,6 +141,10 @@ const enTranslations: Translations = {
   'line.arrow': 'Arrow',
   'line.none': 'None',
 
+  'lineStyle.width': 'Line width',
+  'lineStyle.arrowSize': 'Arrow size',
+  'lineStyle.mixed': 'Mixed',
+
   // Stroke style
   'stroke.solid': 'Solid',
   'stroke.dashed': 'Dashed',

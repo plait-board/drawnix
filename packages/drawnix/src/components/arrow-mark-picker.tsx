@@ -3,40 +3,53 @@ import { Island } from './island';
 import Stack from './stack';
 import { ToolButton } from './tool-button';
 import { LineIcon, ArrowIcon } from './icons';
-import { useBoard } from '@plait-board/react-board';
-import { ATTACHED_ELEMENT_CLASS_NAME } from '@plait/core';
+import { ATTACHED_ELEMENT_CLASS_NAME, PlaitBoard } from '@plait/core';
 import React from 'react';
-import { PropertyTransforms } from '@plait/common';
-import { ArrowLineHandle } from '@plait/draw';
+import { ArrowLineMarkerType } from '@plait/draw';
+import { getArrowEndState, LineEnd, setArrowEnd } from '../transforms/line-style';
+import { LineStylePicker } from './line-style-picker';
 import { useI18n } from '../i18n';
 
-export type ArrowMarkerPickerProps = {
-  end: 'source' | 'target';
-  property: ArrowLineHandle;
+export const stopLineButtonKey = (event: React.KeyboardEvent) => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.stopPropagation();
+  }
 };
 
-export const ArrowMarkerPicker: React.FC<ArrowMarkerPickerProps> = ({ end, property }) => {
-  const board = useBoard();
-  const { marker: currentMarker } = property;
+export type ArrowMarkerPickerProps = {
+  board: PlaitBoard;
+  end: LineEnd;
+  marker?: ArrowLineMarkerType;
+  scales: number[];
+};
+
+export const ArrowMarkerPicker: React.FC<ArrowMarkerPickerProps> = ({
+  board,
+  end,
+  marker,
+  scales,
+}) => {
   const { t } = useI18n();
 
-  const setMarker = (marker: string) => {
-    PropertyTransforms.setProperty(board, {
-      [end]: {
-        ...property,
-        marker,
-      },
-    });
+  const markerHandlers = (type: ArrowLineMarkerType) => {
+    const select = () => {
+      // The pointer release can precede both the click and the next render.
+      if (getArrowEndState(board, end).marker !== type) {
+        setArrowEnd(board, end, type);
+      }
+    };
+    return { onPointerUp: select, onClick: select };
   };
 
   return (
     <Island
+      onKeyDown={stopLineButtonKey}
       padding={2}
       className={classNames(
         `${ATTACHED_ELEMENT_CLASS_NAME} ${end === 'source' ? 'source-arrow-island' : ''} `
       )}
     >
-      <Stack.Row gap={1}>
+      <Stack.Row gap={1} justifyContent="space-around">
         <ToolButton
           className={classNames(`property-button`)}
           visible={true}
@@ -44,10 +57,8 @@ export const ArrowMarkerPicker: React.FC<ArrowMarkerPickerProps> = ({ end, prope
           type="button"
           title={t('line.none')}
           aria-label={t('line.none')}
-          selected={currentMarker === 'none'}
-          onPointerUp={() => {
-            setMarker('none');
-          }}
+          selected={marker === ArrowLineMarkerType.none}
+          {...markerHandlers(ArrowLineMarkerType.none)}
         ></ToolButton>
         <ToolButton
           className={classNames(`property-button`)}
@@ -56,12 +67,15 @@ export const ArrowMarkerPicker: React.FC<ArrowMarkerPickerProps> = ({ end, prope
           type="button"
           title={t('line.arrow')}
           aria-label={t('line.arrow')}
-          selected={currentMarker === 'arrow'}
-          onPointerUp={() => {
-            setMarker('arrow');
-          }}
+          selected={marker === ArrowLineMarkerType.arrow}
+          {...markerHandlers(ArrowLineMarkerType.arrow)}
         ></ToolButton>
       </Stack.Row>
+      <LineStylePicker
+        end={end}
+        values={scales}
+        onChange={(scale) => setArrowEnd(board, end, scale)}
+      />
     </Island>
   );
 };

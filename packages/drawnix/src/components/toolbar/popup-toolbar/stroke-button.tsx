@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { ToolButton } from '../../tool-button';
 import classNames from 'classnames';
-import { ATTACHED_ELEMENT_CLASS_NAME, PlaitBoard } from '@plait/core';
+import { ATTACHED_ELEMENT_CLASS_NAME, getSelectedElements, PlaitBoard } from '@plait/core';
 import { Island } from '../../island';
+import { stopLineButtonKey } from '../../arrow-mark-picker';
 import { ColorPicker } from '../../color-picker';
 import {
   hexAlphaToOpacity,
@@ -20,7 +21,9 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from '../../popover/popover';
 import Stack from '../../stack';
 import { PropertyTransforms, StrokeStyle } from '@plait/common';
-import { getMemorizeKey } from '@plait/draw';
+import { getMemorizeKey, getStrokeWidthByElement } from '@plait/draw';
+import { setStrokeWidth, supportsStrokeWidth } from '../../../transforms/line-style';
+import { LineStylePicker } from '../../line-style-picker';
 import { setStrokeColor, setStrokeColorOpacity } from '../../../transforms/property';
 import { useI18n } from '../../../i18n';
 
@@ -66,30 +69,39 @@ export const PopupStrokeButton: React.FC<PopupStrokeButtonProps> = ({
       }}
       placement={'top'}
     >
-      <PopoverTrigger asChild>
-        <ToolButton
-          className={classNames(`property-button`)}
-          visible={true}
-          selected={isStrokePropertyOpen}
-          icon={icon}
-          type="button"
-          title={title}
-          aria-label={title}
-          onPointerUp={() => {
-            setIsStrokePropertyOpen(!isStrokePropertyOpen);
-          }}
-        >
-          {!icon && children}
-        </ToolButton>
-      </PopoverTrigger>
+      <div style={{ display: 'contents' }} onKeyDown={stopLineButtonKey}>
+        <PopoverTrigger asChild>
+          <ToolButton
+            className={classNames(`property-button`)}
+            visible={true}
+            selected={isStrokePropertyOpen}
+            icon={icon}
+            type="button"
+            title={title}
+            aria-label={title}
+            onClick={() => {
+              setIsStrokePropertyOpen(!isStrokePropertyOpen);
+            }}
+          >
+            {!icon && children}
+          </ToolButton>
+        </PopoverTrigger>
+      </div>
       <PopoverContent container={container}>
         <Island
+          onKeyDown={stopLineButtonKey}
           padding={4}
           className={classNames(`${ATTACHED_ELEMENT_CLASS_NAME}`, 'stroke-setting', {
             'has-stroke-style': hasStrokeStyle,
           })}
         >
           <Stack.Col>
+            <LineStylePicker
+              values={getSelectedElements(board)
+                .filter(supportsStrokeWidth)
+                .map(getStrokeWidthByElement)}
+              onChange={(width) => setStrokeWidth(board, width)}
+            />
             {hasStrokeStyle && (
               <Stack.Row className={classNames('stroke-style-picker')}>
                 <ToolButton
@@ -99,7 +111,7 @@ export const PopupStrokeButton: React.FC<PopupStrokeButtonProps> = ({
                   type="button"
                   title={`${title} — ${t('stroke.solid')}`}
                   aria-label={`${title} — ${t('stroke.solid')}`}
-                  onPointerUp={() => {
+                  onClick={() => {
                     setStrokeStyle(StrokeStyle.solid);
                   }}
                 ></ToolButton>
@@ -110,7 +122,7 @@ export const PopupStrokeButton: React.FC<PopupStrokeButtonProps> = ({
                   type="button"
                   title={`${title} — ${t('stroke.dashed')}`}
                   aria-label={`${title} — ${t('stroke.dashed')}`}
-                  onPointerUp={() => {
+                  onClick={() => {
                     setStrokeStyle(StrokeStyle.dashed);
                   }}
                 ></ToolButton>
@@ -121,7 +133,7 @@ export const PopupStrokeButton: React.FC<PopupStrokeButtonProps> = ({
                   type="button"
                   title={`${title} — ${t('stroke.dotted')}`}
                   aria-label={`${title} — ${t('stroke.dotted')}`}
-                  onPointerUp={() => {
+                  onClick={() => {
                     setStrokeStyle(StrokeStyle.dotted);
                   }}
                 ></ToolButton>

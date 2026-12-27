@@ -144,6 +144,10 @@ const ruTranslations: Translations = {
   'line.arrow': 'Стрелка',
   'line.none': 'Нет',
 
+  'lineStyle.width': 'Толщина линии',
+  'lineStyle.arrowSize': 'Размер стрелки',
+  'lineStyle.mixed': 'Разные значения',
+
   // Stroke style
   'stroke.solid': 'Сплошной',
   'stroke.dashed': 'Штриховой',
