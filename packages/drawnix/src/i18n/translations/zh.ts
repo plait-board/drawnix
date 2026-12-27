@@ -133,6 +133,10 @@ const zhTranslations: Translations = {
   'popupToolbar.stroke': '边框',
   'popupToolbar.opacity': '不透明度',
 
+  'textAlignment.left': '左对齐',
+  'textAlignment.center': '居中对齐',
+  'textAlignment.right': '右对齐',
+
   // Text placeholders
   'textPlaceholders.link': '链接',
   'textPlaceholders.text': '文本',

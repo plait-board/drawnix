@@ -15,18 +15,22 @@ import { RenderElementPropsFor } from './custom-types';
 
 import './styles/index.scss';
 import { LinkComponent, withInlineLink } from './plugins/with-link';
+import { MarkdownPreview, type MeasurePreview } from './markdown-preview';
 
-export type TextComponentProps = TextProps;
+export type TextComponentProps = TextProps & { measureMarkdown?: MeasurePreview };
 
 export const Text: React.FC<TextComponentProps> = (props: TextComponentProps) => {
-  const { text, readonly, onChange, onComposition, afterInit } = props;
+  const { text, readonly = true, onChange, onComposition, afterInit, measureMarkdown } = props;
 
   const renderLeaf = useCallback((props: RenderLeafProps) => <Leaf {...props} />, []);
 
   const initialValue: Descendant[] = [text];
 
   const [editor] = useState(() => {
-    const editor = withInlineLink(withText(withHistory(withReact(createEditor()))));
+    const editor = withInlineLink(
+      withText(withHistory(withReact(createEditor())), !!measureMarkdown),
+      !!measureMarkdown
+    );
     afterInit?.(editor);
     return editor;
   });
@@ -41,6 +45,14 @@ export const Text: React.FC<TextComponentProps> = (props: TextComponentProps) =>
 
   const onKeyDown: React.KeyboardEventHandler<HTMLInputElement> = (event) => {
     const { selection } = editor;
+
+    // Keep Select All inside the Slate paragraph. Firefox may otherwise select
+    // the editable root and replace the entire paragraph DOM during IME input.
+    if (measureMarkdown && isKeyHotkey('mod+a', event.nativeEvent)) {
+      event.preventDefault();
+      Transforms.select(editor, [0]);
+      return;
+    }
 
     // Default left/right behavior is unit:'character'.
     // This fails to distinguish between two cursor positions, such as
@@ -77,8 +89,19 @@ export const Text: React.FC<TextComponentProps> = (props: TextComponentProps) =>
       <Editable
         className="slate-editable-container plait-text-container"
         renderElement={(props) => <Element {...props} />}
+        renderText={
+          readonly && measureMarkdown
+            ? (props) => (
+                <MarkdownPreview
+                  {...props}
+                  element={editor.children[0] as ParagraphElement}
+                  measure={measureMarkdown}
+                />
+              )
+            : undefined
+        }
         renderLeaf={renderLeaf}
-        readOnly={readonly === undefined ? true : readonly}
+        readOnly={readonly}
         onCompositionStart={(event) => {
           if (onComposition) {
             onComposition(event as unknown as CompositionEvent);

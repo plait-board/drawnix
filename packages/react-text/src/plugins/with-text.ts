@@ -1,8 +1,8 @@
 import { ReactEditor } from 'slate-react';
 
-export const withText = <T extends ReactEditor>(editor: T) => {
+export const withText = <T extends ReactEditor>(editor: T, preserveWhitespace = false) => {
   const e = editor as T;
-  const { insertData } = e;
+  const { insertData, insertText } = e;
 
   e.insertBreak = () => {
     editor.insertText('\n');
@@ -13,14 +13,13 @@ export const withText = <T extends ReactEditor>(editor: T) => {
   };
 
   e.insertData = (data: DataTransfer) => {
-    let text = data.getData('text/plain');
+    const text = data.getData('text/plain');
     const plaitData = data.getData(`application/x-slate-fragment`);
     if (!plaitData && text) {
-      if (text.endsWith('\n')) {
-        text = text.substring(0, text.length - 1);
-      }
-      text = text.trim().replace(/\t+/g, ' ');
-      e.insertText(text);
+      // The link plugin already checked the original clipboard text.
+      // Only normalized labels need another pass through editor.insertText.
+      if (preserveWhitespace) insertText(text);
+      else e.insertText(text.trim().replace(/\t+/g, ' '));
       return;
     }
     insertData(data);

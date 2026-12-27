@@ -15,7 +15,7 @@ import {
 } from '@plait/core';
 import { useEffect, useRef, useState } from 'react';
 import { useBoard } from '@plait-board/react-board';
-import { flip, offset, useFloating } from '@floating-ui/react';
+import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react';
 import { Island } from '../../island';
 import classNames from 'classnames';
 import { useI18n } from '../../../i18n';
@@ -33,6 +33,8 @@ import {
 import { CustomText, StrokeStyle } from '@plait/common';
 import { getTextMarksByElement } from '@plait/text-plugins';
 import { PopupFontColorButton } from './font-color-button';
+import { observeTextBounds } from './observe-text-bounds';
+import { PopupTextAlignment } from './text-alignment';
 import { PopupFontSizeControl } from './font-size-control';
 import { PopupStrokeButton } from './stroke-button';
 import { PopupFillButton } from './fill-button';
@@ -43,6 +45,16 @@ import { PopupLinkButton } from './link-button';
 import { ArrowMarkButton } from './arrow-mark-button';
 import { MoreOptionsButton } from './more-options-button';
 
+export const popupToolbarPlacement = {
+  placement: 'right-start' as const,
+  middleware: [
+    offset(32),
+    // Pick a free side first. A wide heading can require a horizontal shift on either vertical side.
+    flip({ padding: 4, crossAxis: false, fallbackPlacements: ['left-start', 'bottom', 'top'] }),
+    shift({ padding: 4, crossAxis: true }),
+  ],
+};
+
 export const PopupToolbar = () => {
   const board = useBoard();
   const { t } = useI18n();
@@ -52,9 +64,9 @@ export const PopupToolbar = () => {
   const hasImage = selectedElements.some(PlaitDrawElement.isImage);
   const open = selectedElements.length > 0 && !isSelectionMoving(board);
   const { viewport, selection, children } = board;
-  const { refs, floatingStyles } = useFloating({
-    placement: 'right-start',
-    middleware: [offset(32), flip()],
+  const { refs, floatingStyles, update } = useFloating({
+    ...popupToolbarPlacement,
+    whileElementsMounted: autoUpdate,
   });
   let state: {
     fill: string | undefined;
@@ -96,41 +108,29 @@ export const PopupToolbar = () => {
       isLine,
     };
   }
+  const { setPositionReference } = refs;
+  // Keep a single reference. Replacing it for every text measurement makes
+  // Floating UI reattach its ResizeObserver during layout in WebKit.
   useEffect(() => {
-    if (open) {
-      const hasSelected = selectedElements.length > 0;
-      if (!movingOrDragging && hasSelected) {
+    setPositionReference({
+      getBoundingClientRect() {
         const elements = getSelectedElements(board);
+        if (!elements.length) return new DOMRect();
         const rectangle = getRectangleByElements(board, elements, false);
         const [start, end] = RectangleClient.getPoints(rectangle);
-        const screenStart = toScreenPointFromHostPoint(
-          board,
-          toHostPointFromViewBoxPoint(board, start)
-        );
-        const screenEnd = toScreenPointFromHostPoint(
-          board,
-          toHostPointFromViewBoxPoint(board, end)
-        );
-        const width = screenEnd[0] - screenStart[0];
-        const height = screenEnd[1] - screenStart[1];
-        refs.setPositionReference({
-          getBoundingClientRect() {
-            return {
-              width,
-              height,
-              x: screenStart[0],
-              y: screenStart[1],
-              top: screenStart[1],
-              left: screenStart[0],
-              right: screenStart[0] + width,
-              bottom: screenStart[1] + height,
-            };
-          },
-        });
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [viewport, selection, children, movingOrDragging]);
+        const hostStart = toHostPointFromViewBoxPoint(board, start);
+        const hostEnd = toHostPointFromViewBoxPoint(board, end);
+        const [x, y] = toScreenPointFromHostPoint(board, hostStart);
+        return new DOMRect(x, y, hostEnd[0] - hostStart[0], hostEnd[1] - hostStart[1]);
+      },
+    });
+  }, [board, setPositionReference]);
+
+  useEffect(() => {
+    if (!open || movingOrDragging) return;
+    update();
+    return observeTextBounds(getSelectedElements(board), update);
+  }, [board, open, viewport, selection, children, movingOrDragging, update]);
 
   useEffect(() => {
     movingOrDraggingRef.current = movingOrDragging;
@@ -186,6 +186,7 @@ export const PopupToolbar = () => {
                 fontColorIcon={<FontColorIcon currentColor={state.marks?.color} />}
               ></PopupFontColorButton>
             )}
+            {state.hasText && <PopupTextAlignment board={board} elements={selectedElements} />}
             {state.hasStroke && (
               <PopupStrokeButton
                 board={board}

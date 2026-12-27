@@ -131,6 +131,10 @@ const enTranslations: Translations = {
   'popupToolbar.stroke': 'Stroke',
   'popupToolbar.opacity': 'Opacity',
 
+  'textAlignment.left': 'Align left',
+  'textAlignment.center': 'Align center',
+  'textAlignment.right': 'Align right',
+
   // Text placeholders
   'textPlaceholders.link': 'Link',
   'textPlaceholders.text': 'Text',

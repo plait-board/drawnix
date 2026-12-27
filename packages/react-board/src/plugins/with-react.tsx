@@ -1,8 +1,9 @@
 import { type PlaitTextBoard, type RenderComponentRef, type TextProps } from '@plait/common';
-import type { PlaitBoard } from '@plait/core';
+import { FLUSHING, type PlaitBoard } from '@plait/core';
 import { createRoot } from 'react-dom/client';
 import { Text } from '@plait-board/react-text';
 import { ReactEditor } from 'slate-react';
+import { getMarkdownMeasure } from './standalone-text';
 import type { ReactBoard } from './board';
 
 export const withReact = (board: PlaitBoard & PlaitTextBoard) => {
@@ -11,19 +12,39 @@ export const withReact = (board: PlaitBoard & PlaitTextBoard) => {
   newBoard.renderText = (container: Element | DocumentFragment, props: TextProps) => {
     const root = createRoot(container);
     let currentEditor: ReactEditor;
-    const text = (
-      <Text
-        {...props}
-        afterInit={(editor) => {
-          currentEditor = editor as ReactEditor;
-          props.afterInit?.(editor);
-        }}
-      ></Text>
-    );
-    root.render(text);
+    let focusTimer: ReturnType<typeof setTimeout>;
+    const measureMarkdown = getMarkdownMeasure(container, props);
+    let destroyed = false;
     let newProps = { ...props };
+    // Firefox may commit an IME edit in the same task as Plait's provisional
+    // resize. Wait for Plait to rebind the text manager to the resized element.
+    const onChange: TextProps['onChange'] = (change) => {
+      if (measureMarkdown && FLUSHING.get(board)) {
+        const operations = [...change.operations];
+        queueMicrotask(() => {
+          if (!destroyed) newProps.onChange?.({ ...change, operations });
+        });
+      } else {
+        newProps.onChange?.(change);
+      }
+    };
+    const render = () =>
+      root.render(
+        <Text
+          {...newProps}
+          onChange={onChange}
+          measureMarkdown={measureMarkdown}
+          afterInit={(editor) => {
+            currentEditor = editor as ReactEditor;
+            props.afterInit?.(editor);
+          }}
+        />
+      );
+    render();
     const ref: RenderComponentRef<TextProps> = {
       destroy: () => {
+        destroyed = true;
+        clearTimeout(focusTimer);
         setTimeout(() => {
           root.unmount();
         }, 0);
@@ -38,15 +59,17 @@ export const withReact = (board: PlaitBoard & PlaitTextBoard) => {
         if (!hasUpdated) {
           return;
         }
-        const readonly = ReactEditor.isReadOnly(currentEditor);
+        const readonly = newProps.readonly ?? true;
         newProps = { ...newProps, ...updatedProps };
-        root.render(<Text {...newProps}></Text>);
+        render();
 
-        if (readonly === true && newProps.readonly === false) {
-          setTimeout(() => {
+        if (readonly && newProps.readonly === false) {
+          focusTimer = setTimeout(() => {
             ReactEditor.focus(currentEditor);
           }, 100);
-        } else if (readonly === false && newProps.readonly === true) {
+        } else if (!readonly && newProps.readonly) {
+          clearTimeout(focusTimer);
+          if (!currentEditor) return;
           ReactEditor.blur(currentEditor);
           ReactEditor.deselect(currentEditor);
         }

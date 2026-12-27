@@ -1,4 +1,10 @@
 .popup-toolbar {
+    width: max-content;
+    max-width: calc(100% - 8px);
+    > .stack.stack_horizontal {
+        display: flex;
+        flex-wrap: wrap;
+    }
     .popup-font-size {
         height: var(--lg-button-size);
         display: flex;

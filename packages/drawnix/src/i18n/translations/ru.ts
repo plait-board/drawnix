@@ -134,6 +134,10 @@ const ruTranslations: Translations = {
   'popupToolbar.stroke': 'Контур',
   'popupToolbar.opacity': 'Прозрачность',
 
+  'textAlignment.left': 'По левому краю',
+  'textAlignment.center': 'По центру',
+  'textAlignment.right': 'По правому краю',
+
   // Text placeholders
   'textPlaceholders.link': 'Ссылка',
   'textPlaceholders.text': 'Текст',

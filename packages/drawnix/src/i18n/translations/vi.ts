@@ -133,6 +133,10 @@ const viTranslations: Translations = {
   'popupToolbar.stroke': 'Đường viền',
   'popupToolbar.opacity': 'Độ trong suốt',
 
+  'textAlignment.left': 'Căn trái',
+  'textAlignment.center': 'Căn giữa',
+  'textAlignment.right': 'Căn phải',
+
   // Text placeholders
   'textPlaceholders.link': 'Liên kết',
   'textPlaceholders.text': 'Văn bản',
