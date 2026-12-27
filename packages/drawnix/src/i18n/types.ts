@@ -5,6 +5,39 @@ export type Language = 'zh' | 'en' | 'ru' | 'ar' | 'vi';
 
 // Define translation keys and their corresponding values
 export interface Translations {
+  // Shape library
+  'shapeLibrary.title': string;
+  'shapeLibrary.close': string;
+  'shapeLibrary.search': string;
+  'shapeLibrary.category': string;
+  'shapeLibrary.all': string;
+  'shapeLibrary.technology': string;
+  'shapeLibrary.places': string;
+  'shapeLibrary.work': string;
+  'shapeLibrary.custom': string;
+  'shapeLibrary.laptop': string;
+  'shapeLibrary.server': string;
+  'shapeLibrary.camera': string;
+  'shapeLibrary.robot': string;
+  'shapeLibrary.house': string;
+  'shapeLibrary.hospital': string;
+  'shapeLibrary.store': string;
+  'shapeLibrary.park': string;
+  'shapeLibrary.calendar': string;
+  'shapeLibrary.briefcase': string;
+  'shapeLibrary.chart': string;
+  'shapeLibrary.target': string;
+  'shapeLibrary.empty': string;
+  'shapeLibrary.add': string;
+  'shapeLibrary.import': string;
+  'shapeLibrary.export': string;
+  'shapeLibrary.name': string;
+  'shapeLibrary.save': string;
+  'shapeLibrary.selectionHelp': string;
+  'shapeLibrary.invalidName': string;
+  'shapeLibrary.invalidFile': string;
+  'shapeLibrary.storageError': string;
+
   // Toolbar items
   'toolbar.hand': string;
   'toolbar.selection': string;

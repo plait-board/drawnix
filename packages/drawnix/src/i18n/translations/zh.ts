@@ -1,6 +1,43 @@
 import { Translations } from '../types';
 
 const zhTranslations: Translations = {
+  // Shape library
+  'shapeLibrary.title': '图形库',
+  'shapeLibrary.close': '关闭',
+  'shapeLibrary.search': '搜索图形',
+  'shapeLibrary.category': '图形类别',
+  'shapeLibrary.all': '全部图形',
+  'shapeLibrary.technology': '科技',
+  'shapeLibrary.places': '场所',
+  'shapeLibrary.work': '办公',
+  'shapeLibrary.custom': '我的图形',
+  'shapeLibrary.laptop': '笔记本电脑',
+  'shapeLibrary.server': '服务器机架',
+  'shapeLibrary.camera': '相机',
+  'shapeLibrary.robot': '机器人',
+  'shapeLibrary.house': '住宅',
+  'shapeLibrary.hospital': '医院',
+  'shapeLibrary.store': '商店',
+  'shapeLibrary.park': '公园',
+  'shapeLibrary.calendar': '日历',
+  'shapeLibrary.briefcase': '公文包',
+  'shapeLibrary.chart': '柱状图',
+  'shapeLibrary.target': '靶心',
+  'shapeLibrary.empty': '暂无匹配图形',
+  'shapeLibrary.add': '添加所选图形',
+  'shapeLibrary.import': '导入 JSON',
+  'shapeLibrary.export': '导出我的图形',
+  'shapeLibrary.name': '图形名称',
+  'shapeLibrary.save': '保存',
+  'shapeLibrary.selectionHelp':
+    '请选择 1–24 个未旋转且不含文本的长方形、椭圆（含圆）、三角形或菱形。',
+  'shapeLibrary.invalidName':
+    '名称最多 48 个字符，须以文字或数字开头，只能包含文字、数字、空格、连字符和下划线。',
+  'shapeLibrary.invalidFile':
+    '图形库无效。请选择包含 1–48 个图形且不超过 128 KiB 的图形库 JSON 文件。',
+  'shapeLibrary.storageError':
+    '无法读取或保存本地图形库。整个库最多可存 48 个图形，总大小不超过 128 KiB。',
+
   // Toolbar items
   'toolbar.hand': '手形工具 — H',
   'toolbar.selection': '选择 — V',

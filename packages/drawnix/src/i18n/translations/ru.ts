@@ -1,6 +1,43 @@
 import { Translations } from '../types';
 
 const ruTranslations: Translations = {
+  // Shape library
+  'shapeLibrary.title': 'Библиотека фигур',
+  'shapeLibrary.close': 'Закрыть',
+  'shapeLibrary.search': 'Поиск фигур',
+  'shapeLibrary.category': 'Категория фигур',
+  'shapeLibrary.all': 'Все фигуры',
+  'shapeLibrary.technology': 'Техника',
+  'shapeLibrary.places': 'Места',
+  'shapeLibrary.work': 'Работа',
+  'shapeLibrary.custom': 'Мои фигуры',
+  'shapeLibrary.laptop': 'Ноутбук',
+  'shapeLibrary.server': 'Серверная стойка',
+  'shapeLibrary.camera': 'Фотоаппарат',
+  'shapeLibrary.robot': 'Робот',
+  'shapeLibrary.house': 'Дом',
+  'shapeLibrary.hospital': 'Больница',
+  'shapeLibrary.store': 'Магазин',
+  'shapeLibrary.park': 'Парк',
+  'shapeLibrary.calendar': 'Календарь',
+  'shapeLibrary.briefcase': 'Портфель',
+  'shapeLibrary.chart': 'Столбчатая диаграмма',
+  'shapeLibrary.target': 'Мишень',
+  'shapeLibrary.empty': 'Фигуры не найдены',
+  'shapeLibrary.add': 'Добавить выбранное',
+  'shapeLibrary.import': 'Импорт JSON',
+  'shapeLibrary.export': 'Экспорт моих фигур',
+  'shapeLibrary.name': 'Название фигуры',
+  'shapeLibrary.save': 'Сохранить',
+  'shapeLibrary.selectionHelp':
+    'Выберите от 1 до 24 фигур без текста и поворота. Подходят прямоугольники, эллипсы, треугольники и ромбы.',
+  'shapeLibrary.invalidName':
+    'Начните с буквы или цифры. Максимум 48 символов. Допустимы буквы, цифры, пробелы, дефисы и знаки подчёркивания.',
+  'shapeLibrary.invalidFile':
+    'Неверный файл. Выберите JSON-файл библиотеки размером до 128 KiB. В нём должно быть от 1 до 48 фигур.',
+  'shapeLibrary.storageError':
+    'Не удалось открыть или сохранить локальную библиотеку. Лимиты для всей библиотеки — 48 фигур и 128 KiB.',
+
   // Toolbar items
   'toolbar.hand': 'Рука — H',
   'toolbar.selection': 'Выделение — V',

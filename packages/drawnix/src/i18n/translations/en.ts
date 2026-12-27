@@ -1,6 +1,43 @@
 import { Translations } from '../types';
 
 const enTranslations: Translations = {
+  // Shape library
+  'shapeLibrary.title': 'Shape library',
+  'shapeLibrary.close': 'Close',
+  'shapeLibrary.search': 'Search shapes',
+  'shapeLibrary.category': 'Shape category',
+  'shapeLibrary.all': 'All shapes',
+  'shapeLibrary.technology': 'Technology',
+  'shapeLibrary.places': 'Places',
+  'shapeLibrary.work': 'Work',
+  'shapeLibrary.custom': 'My shapes',
+  'shapeLibrary.laptop': 'Laptop',
+  'shapeLibrary.server': 'Server rack',
+  'shapeLibrary.camera': 'Camera',
+  'shapeLibrary.robot': 'Robot',
+  'shapeLibrary.house': 'House',
+  'shapeLibrary.hospital': 'Hospital',
+  'shapeLibrary.store': 'Store',
+  'shapeLibrary.park': 'Park',
+  'shapeLibrary.calendar': 'Calendar',
+  'shapeLibrary.briefcase': 'Briefcase',
+  'shapeLibrary.chart': 'Bar chart',
+  'shapeLibrary.target': 'Target',
+  'shapeLibrary.empty': 'No shapes found',
+  'shapeLibrary.add': 'Add selection',
+  'shapeLibrary.import': 'Import JSON',
+  'shapeLibrary.export': 'Export mine',
+  'shapeLibrary.name': 'Shape name',
+  'shapeLibrary.save': 'Save',
+  'shapeLibrary.selectionHelp':
+    'Select 1–24 rectangles, ellipses, triangles or diamonds. They must be unrotated and contain no text.',
+  'shapeLibrary.invalidName':
+    'Use up to 48 characters. Start with a letter or digit. Only letters, digits, spaces, hyphens and underscores are allowed.',
+  'shapeLibrary.invalidFile':
+    'Invalid library. Choose a shape library JSON file with 1–48 shapes, up to 128 KiB.',
+  'shapeLibrary.storageError':
+    'Cannot open or save the local library. The entire library is limited to 48 shapes and 128 KiB.',
+
   // Toolbar items
   'toolbar.hand': 'Hand — H',
   'toolbar.selection': 'Selection — V',

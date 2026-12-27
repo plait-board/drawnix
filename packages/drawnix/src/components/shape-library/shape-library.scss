@@ -1,0 +1,173 @@
+.drawnix .shape-library-popover {
+  // The board portal precedes the transformed creation toolbar in paint order.
+  z-index: 101;
+  width: max-content;
+  max-width: calc(100vw - 20px);
+
+  .menu .menu-item__text {
+    display: block;
+    min-width: 0;
+    text-align: start;
+  }
+}
+
+.drawnix .shape-library {
+  --library-surface: var(--island-bg-color);
+  --library-tile: var(--color-surface-mid);
+  --library-text: var(--color-gray-85);
+  --library-border: var(--color-border-outline-variant);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(380px, calc(100vw - 20px));
+  max-height: min(680px, calc(100dvh - 110px));
+  padding: 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--library-surface);
+  color: var(--library-text);
+  font-size: 13px;
+  line-height: 1.4;
+  border: 1px solid var(--library-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-island);
+
+  > :not(.shape-library__grid) {
+    flex-shrink: 0;
+  }
+
+  header,
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  header {
+    font-size: 16px;
+  }
+
+  button,
+  input,
+  select {
+    color: inherit;
+    font: inherit;
+    border: 1px solid var(--library-border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    background: var(--library-surface);
+    min-width: 0;
+  }
+
+  input {
+    flex: 1;
+  }
+
+  select {
+    max-width: 48%;
+  }
+
+  button,
+  select {
+    cursor: pointer;
+  }
+
+  &__grid + .shape-library__row {
+    flex-wrap: wrap;
+
+    button {
+      flex: 1 1 auto;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  button:enabled:hover,
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+
+  header button,
+  &__grid .shape-library__remove {
+    font-size: 18px;
+    padding: 0;
+    border: 0;
+    width: 26px;
+    height: 26px;
+  }
+
+  p {
+    margin: 6px 0 0;
+    grid-column: 1 / -1;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    min-height: 60px;
+    overflow-y: auto;
+
+    // Use a single scroll area when the controls need most of the screen.
+    @media (max-height: 480px) {
+      flex-shrink: 0;
+      overflow: visible;
+    }
+
+    > div {
+      position: relative;
+    }
+
+    .shape-library__remove {
+      position: absolute;
+      inset-block-start: 2px;
+      inset-inline-end: 2px;
+    }
+
+    .shape-library__tile {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      justify-items: center;
+      gap: 6px;
+      width: 100%;
+      height: 100%;
+      padding: 8px 5px;
+      border-color: transparent;
+      background: var(--library-tile);
+
+      svg {
+        width: 68px;
+        max-width: 100%;
+        height: 54px;
+      }
+
+      span {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+    }
+  }
+}
+
+.drawnix:is(.theme--dark, .theme--starry) .shape-library {
+  color-scheme: dark;
+  --library-surface: #222936;
+  --library-tile: #394457;
+  --library-text: #f1f5fc;
+  --library-border: #58667c;
+}
