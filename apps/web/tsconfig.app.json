@@ -9,6 +9,7 @@
       "vite/client"
     ]
   },
+  "files": ["../../packages/drawnix/src/css.d.ts"],
   "exclude": [
     "src/**/*.spec.ts",
     "src/**/*.test.ts",
