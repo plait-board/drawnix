@@ -15,47 +15,20 @@ import {
   PlaitElement,
   WritableClipboardOperationType,
 } from '@plait/core';
-import { MindElement } from '@plait/mind';
-
-export interface MarkdownToDrawnixLibProps {
-  loaded: boolean;
-  api: Promise<{
-    parseMarkdownToDrawnix: (definition: string, mainTopic?: string) => MindElement;
-  }>;
-}
 
 const MarkdownToDrawnix = () => {
   const { appState, setAppState } = useDrawnix();
   const { t, language } = useI18n();
-  const [markdownToDrawnixLib, setMarkdownToDrawnixLib] = useState<MarkdownToDrawnixLibProps>({
-    loaded: false,
-    api: Promise.resolve({
-      parseMarkdownToDrawnix: (_definition: string, _mainTopic?: string) =>
-        null as any as MindElement,
-    }),
-  });
-
-  useEffect(() => {
-    const loadLib = async () => {
-      try {
-        const module = await import('@plait-board/markdown-to-drawnix');
-        setMarkdownToDrawnixLib({
-          loaded: true,
-          api: Promise.resolve(module),
-        });
-      } catch (err) {
-        console.error('Failed to load mermaid library:', err);
-        setError(new Error(t('dialog.error.loadMermaid')));
-      }
-    };
-    loadLib();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const [markdown, setMarkdown] = useState<typeof import('@plait-board/markdown-to-drawnix')>();
   const [text, setText] = useState(() => t('markdown.example'));
   const [value, setValue] = useState<PlaitElement[]>(() => []);
   const deferredText = useDeferredValue(text.trim());
   const [error, setError] = useState<Error | null>(null);
   const board = useBoard();
+
+  useEffect(() => {
+    import('@plait-board/markdown-to-drawnix').then(setMarkdown).catch(setError);
+  }, []);
 
   // Update markdown example when language changes
   useEffect(() => {
@@ -64,28 +37,23 @@ const MarkdownToDrawnix = () => {
   }, [language]);
 
   useEffect(() => {
-    const convertMarkdown = async () => {
+    if (!markdown) return;
+
+    try {
+      let mind;
       try {
-        const api = await markdownToDrawnixLib.api;
-        let ret;
-        try {
-          ret = await api.parseMarkdownToDrawnix(deferredText);
-        } catch {
-          ret = await api.parseMarkdownToDrawnix(deferredText.replace(/"/g, "'"));
-        }
-        const mind = ret;
-        mind.points = [[0, 0]];
-        if (mind) {
-          setValue([mind]);
-          setError(null);
-        }
-      } catch (err: any) {
-        setError(err);
+        mind = markdown.parseMarkdownToDrawnix(deferredText);
+      } catch {
+        mind = markdown.parseMarkdownToDrawnix(deferredText.replace(/"/g, "'"));
       }
-    };
-    convertMarkdown();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deferredText, markdownToDrawnixLib]);
+      mind.points = [[0, 0]];
+      setValue([mind]);
+      setError(null);
+    } catch (err) {
+      setValue([]);
+      setError(err as Error);
+    }
+  }, [deferredText, markdown]);
 
   const insertToBoard = () => {
     if (!value.length) {
@@ -124,6 +92,7 @@ const MarkdownToDrawnix = () => {
         </TTDDialogPanel>
         <TTDDialogPanel
           label={t('dialog.markdown.preview')}
+          panelActionDisabled={!value.length}
           panelAction={{
             action: () => {
               insertToBoard();
@@ -132,7 +101,7 @@ const MarkdownToDrawnix = () => {
           }}
           renderSubmitShortcut={() => <TTDDialogSubmitShortcut />}
         >
-          <TTDDialogOutput value={value} loaded={markdownToDrawnixLib.loaded} error={error} />
+          <TTDDialogOutput value={value} loaded={!!markdown} error={error} />
         </TTDDialogPanel>
       </TTDDialogPanels>
     </>
