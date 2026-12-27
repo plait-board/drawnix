@@ -120,7 +120,7 @@ const MermaidToDrawnix = () => {
   return (
     <>
       <div className="ttd-dialog-desc">
-        {language === 'zh' ? (
+        {language === 'zh' || language === 'zh-TW' ? (
           <>
             {t('dialog.mermaid.description')}{' '}
             <a href="https://mermaid.js.org/syntax/flowchart.html" target="_blank" rel="noreferrer">

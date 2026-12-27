@@ -38,6 +38,15 @@ export const LanguageSwitcherMenu = () => {
           </MenuItem>
           <MenuItem
             onSelect={() => {
+              setLanguage('zh-TW');
+            }}
+            aria-label={t('language.traditionalChinese')}
+            selected={language === 'zh-TW'}
+          >
+            {t('language.traditionalChinese')}
+          </MenuItem>
+          <MenuItem
+            onSelect={() => {
               setLanguage('en');
             }}
             aria-label={t('language.english')}

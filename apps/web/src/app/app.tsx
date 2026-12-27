@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Drawnix, DrawnixToolState } from '@drawnix/drawnix';
+import { Drawnix, DrawnixToolState, Language } from '@drawnix/drawnix';
 import { PlaitElement, PlaitTheme, Viewport } from '@plait/core';
 import localforage from 'localforage';
 
@@ -8,8 +8,6 @@ type AppValue = {
   viewport?: Viewport;
   theme?: PlaitTheme;
 };
-
-type Language = 'zh' | 'en' | 'ru' | 'ar' | 'vi';
 
 type MainBoardPreference = {
   language: Language;
