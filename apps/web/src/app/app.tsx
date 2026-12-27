@@ -28,10 +28,13 @@ localforage.config({
 export function App() {
   const [value, setValue] = useState<AppValue>({ children: [] });
   const [initialToolState, setInitialToolState] = useState<Partial<DrawnixToolState>>();
-  const [preference, setPreference] = useState<MainBoardPreference>({
-    language: 'zh',
-    copyTransparent: false,
-    exportTransparent: false,
+  const [preference, setPreference] = useState<MainBoardPreference>(() => {
+    const locale = new Intl.Locale(navigator.language).maximize();
+    return {
+      language: locale.language === 'zh' && locale.script === 'Hant' ? 'zh-TW' : 'zh',
+      copyTransparent: false,
+      exportTransparent: false,
+    };
   });
   const [loaded, setLoaded] = useState(false);
 
