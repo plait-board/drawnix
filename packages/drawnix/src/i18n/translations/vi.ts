@@ -1,6 +1,43 @@
 import { Translations } from '../types';
 
 const viTranslations: Translations = {
+  // Shape library
+  'shapeLibrary.title': 'Thư viện hình',
+  'shapeLibrary.close': 'Đóng',
+  'shapeLibrary.search': 'Tìm hình',
+  'shapeLibrary.category': 'Danh mục hình',
+  'shapeLibrary.all': 'Tất cả các hình',
+  'shapeLibrary.technology': 'Công nghệ',
+  'shapeLibrary.places': 'Địa điểm',
+  'shapeLibrary.work': 'Công việc',
+  'shapeLibrary.custom': 'Hình của tôi',
+  'shapeLibrary.laptop': 'Máy tính xách tay',
+  'shapeLibrary.server': 'Tủ máy chủ',
+  'shapeLibrary.camera': 'Máy ảnh',
+  'shapeLibrary.robot': 'Rô-bốt',
+  'shapeLibrary.house': 'Nhà ở',
+  'shapeLibrary.hospital': 'Bệnh viện',
+  'shapeLibrary.store': 'Cửa hàng',
+  'shapeLibrary.park': 'Công viên',
+  'shapeLibrary.calendar': 'Lịch',
+  'shapeLibrary.briefcase': 'Cặp tài liệu',
+  'shapeLibrary.chart': 'Biểu đồ cột',
+  'shapeLibrary.target': 'Bia mục tiêu',
+  'shapeLibrary.empty': 'Không tìm thấy hình',
+  'shapeLibrary.add': 'Thêm hình đã chọn',
+  'shapeLibrary.import': 'Nhập JSON',
+  'shapeLibrary.export': 'Xuất hình của tôi',
+  'shapeLibrary.name': 'Tên hình',
+  'shapeLibrary.save': 'Lưu',
+  'shapeLibrary.selectionHelp':
+    'Chọn từ 1 đến 24 hình chưa xoay và không chứa văn bản. Có thể chọn hình chữ nhật, hình elip, hình tam giác hoặc hình thoi.',
+  'shapeLibrary.invalidName':
+    'Tên dài tối đa 48 ký tự và bắt đầu bằng chữ cái hoặc chữ số. Chỉ dùng chữ cái, chữ số, dấu cách, dấu gạch nối và dấu gạch dưới.',
+  'shapeLibrary.invalidFile':
+    'Thư viện không hợp lệ. Chọn tệp JSON của thư viện hình chứa từ 1 đến 48 hình, dung lượng tối đa 128 KiB.',
+  'shapeLibrary.storageError':
+    'Không thể mở hoặc lưu thư viện cục bộ. Toàn bộ thư viện chứa tối đa 48 hình với tổng dung lượng tối đa 128 KiB.',
+
   // Toolbar items
   'toolbar.hand': 'Kéo — H',
   'toolbar.selection': 'Chọn — V',

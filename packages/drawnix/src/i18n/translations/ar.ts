@@ -1,6 +1,43 @@
 import { Translations } from '../types';
 
 const arTranslations: Translations = {
+  // Shape library
+  'shapeLibrary.title': 'مكتبة الأشكال',
+  'shapeLibrary.close': 'إغلاق',
+  'shapeLibrary.search': 'البحث عن شكل',
+  'shapeLibrary.category': 'فئة الأشكال',
+  'shapeLibrary.all': 'كل الأشكال',
+  'shapeLibrary.technology': 'التقنية',
+  'shapeLibrary.places': 'الأماكن',
+  'shapeLibrary.work': 'العمل',
+  'shapeLibrary.custom': 'أشكالي',
+  'shapeLibrary.laptop': 'حاسوب محمول',
+  'shapeLibrary.server': 'رف الخوادم',
+  'shapeLibrary.camera': 'كاميرا',
+  'shapeLibrary.robot': 'روبوت',
+  'shapeLibrary.house': 'منزل',
+  'shapeLibrary.hospital': 'مستشفى',
+  'shapeLibrary.store': 'متجر',
+  'shapeLibrary.park': 'حديقة',
+  'shapeLibrary.calendar': 'تقويم',
+  'shapeLibrary.briefcase': 'حقيبة عمل',
+  'shapeLibrary.chart': 'مخطط أعمدة',
+  'shapeLibrary.target': 'هدف',
+  'shapeLibrary.empty': 'لم يتم العثور على أشكال',
+  'shapeLibrary.add': 'إضافة الأشكال المحددة',
+  'shapeLibrary.import': 'استيراد JSON',
+  'shapeLibrary.export': 'تصدير أشكالي',
+  'shapeLibrary.name': 'اسم الشكل',
+  'shapeLibrary.save': 'حفظ',
+  'shapeLibrary.selectionHelp':
+    'حدّد من 1 إلى 24 شكلاً دون نص أو تدوير. يمكنك اختيار مستطيلات وأشكال بيضاوية ومثلثات ومعيّنات.',
+  'shapeLibrary.invalidName':
+    'ابدأ بحرف أو رقم ولا تتجاوز 48 حرفًا. استخدم الأحرف والأرقام والمسافات والشرطات والشرطات السفلية فقط.',
+  'shapeLibrary.invalidFile':
+    'المكتبة غير صالحة. اختر ملف JSON لمكتبة أشكال يحتوي على ما بين 1 و48 شكلاً ولا يتجاوز حجمه 128 KiB.',
+  'shapeLibrary.storageError':
+    'تعذّر فتح المكتبة المحلية أو حفظها. الحد الأقصى للمكتبة بأكملها 48 شكلاً بحجم إجمالي لا يتجاوز 128 KiB.',
+
   // Toolbar items
   'toolbar.hand': 'اليد — H',
   'toolbar.selection': 'التحديد — V',
