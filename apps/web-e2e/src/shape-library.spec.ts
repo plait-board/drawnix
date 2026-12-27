@@ -59,7 +59,10 @@ test.describe('narrow touch devices', () => {
     await expect(panel).toBeVisible();
     await panel.getByRole('button', { name: '靶心', exact: true }).tap();
     await expect(panel).toBeHidden();
-    await expect(page.locator('.element-host [plait-geometry]').first()).toBeVisible();
+    const parts = page.locator('.element-host [plait-geometry]');
+    await expect(parts.first()).toBeVisible();
+    await page.getByRole('button', { name: '撤销', exact: true }).tap();
+    await expect(parts).toHaveCount(0);
   });
 });
 
@@ -93,5 +96,8 @@ test('imports the shared network pack once and keeps it after a rejected import'
   await search.fill('ＳＷＩＴＣＨ network');
   await expect(cards).toHaveCount(1);
   await library.getByRole('button', { name: 'Network Switch', exact: true }).click();
-  await expect(page.locator('.element-host [plait-geometry]').first()).toBeVisible();
+  const parts = page.locator('.element-host [plait-geometry]');
+  await expect(parts.first()).toBeVisible();
+  await page.getByRole('button', { name: '撤销', exact: true }).click();
+  await expect(parts).toHaveCount(0);
 });
