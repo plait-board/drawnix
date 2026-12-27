@@ -3,6 +3,37 @@
 $verticalBreakpoint: 861px;
 
 .drawnix {
+  .markdown-export {
+    display: grid;
+    gap: 1rem;
+    width: min(36rem, 90vw);
+    padding: 1.25rem;
+    box-sizing: border-box;
+    border-radius: var(--border-radius-lg);
+    background: var(--island-bg-color);
+    color: var(--color-on-surface);
+
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .ttd-dialog-input {
+      height: min(22rem, 50dvh);
+      font-size: 14px;
+      line-height: 1.6;
+      color: inherit;
+      background: var(--color-surface-low);
+    }
+
+    &__actions {
+      --button-width: auto;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+  }
+
   .Dialog.ttd-dialog {
     padding: 1.25rem;
     display: flex;

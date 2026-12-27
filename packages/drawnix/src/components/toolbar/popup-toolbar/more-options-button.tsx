@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { ToolButton } from '../../tool-button';
 import classNames from 'classnames';
 import { useI18n } from '../../../i18n';
-import { deleteFragment, duplicateElements, PlaitBoard } from '@plait/core';
+import { deleteFragment, duplicateElements, getSelectedElements, PlaitBoard } from '@plait/core';
+import { MindElement } from '@plait/mind';
 import { MoreOptionsIcon } from '../../icons';
 import { Popover, PopoverContent, PopoverTrigger } from '../../popover/popover';
 import Menu from '../../menu/menu';
@@ -11,6 +12,8 @@ import MenuItemContentSwitch from '../../menu/menu-item-content-switch';
 import { getShortcutKey } from '../../../utils/common';
 import { canCopySelectionAs, copySelectionAsPng, copySelectionAsSvg } from '../../../utils/image';
 import { useDrawnix } from '../../../hooks/use-drawnix';
+import { serializeMindMap } from '../../../data/markdown';
+import { MarkdownExportDialog } from '../../ttd-dialog/markdown-export-dialog';
 
 export type MoreOptionsButtonProps = {
   board: PlaitBoard;
@@ -21,6 +24,10 @@ export const MoreOptionsButton: React.FC<MoreOptionsButtonProps> = ({ board }) =
   const { appState, setAppState } = useDrawnix();
   const container = PlaitBoard.getBoardContainer(board);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [markdown, setMarkdown] = useState<string | null>(null);
+  const selected = getSelectedElements(board);
+  const topic =
+    selected.length === 1 && MindElement.isMindElement(board, selected[0]) ? selected[0] : null;
   const canCopySvg = canCopySelectionAs('svg');
   const canCopyPng = canCopySelectionAs('png');
   const canCopyAny = canCopySvg || canCopyPng;
@@ -124,8 +131,22 @@ export const MoreOptionsButton: React.FC<MoreOptionsButtonProps> = ({ board }) =
           >
             {t('general.copyToClipboard')}
           </MenuItem>
+          {topic && (
+            <MenuItem
+              onSelect={() => setMarkdown(serializeMindMap(MindElement.getRoot(board, topic)))}
+            >
+              {t('dialog.markdown.syntax')}
+            </MenuItem>
+          )}
         </Menu>
       </PopoverContent>
+      {markdown !== null && (
+        <MarkdownExportDialog
+          container={container}
+          markdown={markdown}
+          onClose={() => setMarkdown(null)}
+        />
+      )}
     </Popover>
   );
 };
