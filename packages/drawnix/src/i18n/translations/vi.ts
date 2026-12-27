@@ -143,6 +143,10 @@ const viTranslations: Translations = {
   'line.arrow': 'Mũi tên',
   'line.none': 'Không',
 
+  'lineStyle.width': 'Độ dày nét',
+  'lineStyle.arrowSize': 'Cỡ mũi tên',
+  'lineStyle.mixed': 'Nhiều giá trị',
+
   // Stroke style
   'stroke.solid': 'Nét liền',
   'stroke.dashed': 'Nét đứt',

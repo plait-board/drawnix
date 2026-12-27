@@ -143,6 +143,10 @@ const zhTranslations: Translations = {
   'line.arrow': '箭头',
   'line.none': '无',
 
+  'lineStyle.width': '线宽',
+  'lineStyle.arrowSize': '箭头大小',
+  'lineStyle.mixed': '多个值',
+
   // Stroke style
   'stroke.solid': '实线',
   'stroke.dashed': '虚线',

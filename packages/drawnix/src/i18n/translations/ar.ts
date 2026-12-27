@@ -142,6 +142,10 @@ const arTranslations: Translations = {
   'line.arrow': 'سهم',
   'line.none': 'لا شيء',
 
+  'lineStyle.width': 'سُمك الخط',
+  'lineStyle.arrowSize': 'حجم السهم',
+  'lineStyle.mixed': 'قيم مختلفة',
+
   // Stroke style
   'stroke.solid': 'صلب',
   'stroke.dashed': 'متقطع',

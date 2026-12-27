@@ -147,6 +147,10 @@ export interface Translations {
   'line.arrow': string;
   'line.none': string;
 
+  'lineStyle.width': string;
+  'lineStyle.arrowSize': string;
+  'lineStyle.mixed': string;
+
   // Stroke style
   'stroke.solid': string;
   'stroke.dashed': string;
