@@ -74,6 +74,7 @@ export const OpenFile = () => {
   const { t } = useI18n();
   const clearAndLoad = (value: PlaitElement[], viewport?: Viewport, theme?: PlaitTheme) => {
     board.children = value;
+    board.history = { undos: [], redos: [] };
     board.viewport = viewport || { zoom: 1 };
     if (theme) {
       board.theme = theme;
