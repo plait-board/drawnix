@@ -132,6 +132,10 @@ const arTranslations: Translations = {
   'popupToolbar.stroke': 'الحد',
   'popupToolbar.opacity': 'مستوى شفافية',
 
+  'textAlignment.left': 'محاذاة إلى اليسار',
+  'textAlignment.center': 'توسيط',
+  'textAlignment.right': 'محاذاة إلى اليمين',
+
   // Text placeholders
   'textPlaceholders.link': 'رابط',
   'textPlaceholders.text': 'نص',

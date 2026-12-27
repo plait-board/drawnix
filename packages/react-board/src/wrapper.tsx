@@ -32,6 +32,7 @@ import {
 } from '@plait/core';
 import { BoardChangeData } from './plugins/board';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { withTextPreviewBounds } from './plugins/standalone-text';
 import { withReact } from './plugins/with-react';
 import { PlaitCommonElementRef, withImage, withText } from '@plait/common';
 import { BoardContext, BoardContextValue } from './hooks/use-board';
@@ -239,6 +240,7 @@ const initializeBoard = (
     board = plugin(board);
   });
 
+  withTextPreviewBounds(board);
   withPinchZoom(board);
 
   if (viewport) {

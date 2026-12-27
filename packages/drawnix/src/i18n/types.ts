@@ -137,6 +137,10 @@ export interface Translations {
   'popupToolbar.stroke': string;
   'popupToolbar.opacity': string;
 
+  'textAlignment.left': string;
+  'textAlignment.center': string;
+  'textAlignment.right': string;
+
   // Text placeholders
   'textPlaceholders.link': string;
   'textPlaceholders.text': string;
