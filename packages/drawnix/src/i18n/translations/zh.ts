@@ -79,6 +79,7 @@ const zhTranslations: Translations = {
   // Language
   'language.switcher': 'Language',
   'language.chinese': '中文',
+  'language.traditionalChinese': '繁體中文',
   'language.english': 'English',
   'language.russian': 'Русский',
   'language.arabic': 'عربي',

@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useState, useMemo } from 'react';
 import {
   zhTranslations,
+  zhTWTranslations,
   enTranslations,
   ruTranslations,
   arTranslations,
@@ -14,6 +15,7 @@ const boardLanguageMap = new WeakMap<object, Language>();
 // Translation data
 const translations: Record<Language, Translations> = {
   zh: zhTranslations,
+  'zh-TW': zhTWTranslations,
   en: enTranslations,
   ru: ruTranslations,
   ar: arTranslations,

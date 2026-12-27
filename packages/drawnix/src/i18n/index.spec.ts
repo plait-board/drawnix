@@ -13,6 +13,11 @@ describe('i18nInsidePlaitHook', () => {
 
     expect(i18n.language).toBe('en');
     expect(i18n.t('general.delete')).toBe('Delete');
+
+    setBoardLanguage(board, 'zh-TW');
+
+    expect(i18n.language).toBe('zh-TW');
+    expect(i18n.t('menu.saveAsFile')).toBe('另存新檔');
   });
 
   it('keeps the returned t() up-to-date even if the language is set after initialization', () => {

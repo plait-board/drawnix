@@ -78,6 +78,7 @@ const viTranslations: Translations = {
   // Language
   'language.switcher': 'Ngôn ngữ',
   'language.chinese': '中文',
+  'language.traditionalChinese': '繁體中文',
   'language.english': 'English',
   'language.russian': 'Русский',
   'language.arabic': 'عربي',
