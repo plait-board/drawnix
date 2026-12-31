@@ -1,7 +1,13 @@
 import { ExportImageIcon, GithubIcon, OpenFileIcon, SaveFileIcon, TrashIcon } from '../../icons';
 import { useBoard, useListRender } from '@plait-board/react-board';
 import { BoardTransforms, PlaitBoard, PlaitElement, PlaitTheme, Viewport } from '@plait/core';
-import { loadFromJSON, saveAsJSON, saveJSON } from '../../../data/json';
+import {
+  loadFromJSON,
+  resolveSaveFileBaseName,
+  resolveSaveStateUpdate,
+  saveAsJSON,
+  saveJSON,
+} from '../../../data/json';
 import MenuItem from '../../menu/menu-item';
 import MenuItemLink from '../../menu/menu-item-link';
 import { saveAsPng, saveAsSvg } from '../../../utils/image';
@@ -24,13 +30,14 @@ export const SaveToFile = () => {
   return (
     <MenuItem
       data-testid="save-button"
-      onSelect={() => {
-        saveJSON(board, appState.fileHandle).then(({ fileHandle }) => {
-          setAppState((currentAppState) => ({
-            ...currentAppState,
-            fileHandle,
-          }));
-        });
+      onSelect={async () => {
+        const name = resolveSaveFileBaseName(appState.saveFileName);
+        const { fileHandle } = await saveJSON(board, appState.fileHandle, name);
+        const patch = await resolveSaveStateUpdate(fileHandle, appState.saveFileName);
+        setAppState((currentAppState) => ({
+          ...currentAppState,
+          ...patch,
+        }));
       }}
       icon={SaveFileIcon}
       aria-label={t('menu.saveFile')}
@@ -44,18 +51,22 @@ SaveToFile.displayName = 'SaveToFile';
 
 export const SaveAsFile = () => {
   const board = useBoard();
-  const { setAppState } = useDrawnix();
+  const { appState, setAppState } = useDrawnix();
   const { t } = useI18n();
   return (
     <MenuItem
       data-testid="save-as-button"
-      onSelect={() => {
-        saveAsJSON(board).then(({ fileHandle }) => {
-          setAppState((currentAppState) => ({
-            ...currentAppState,
-            fileHandle,
-          }));
-        });
+      onSelect={async () => {
+        const { saveFileName } = appState;
+        const { fileHandle } = await saveAsJSON(
+          board,
+          resolveSaveFileBaseName(saveFileName)
+        );
+        const patch = await resolveSaveStateUpdate(fileHandle, saveFileName);
+        setAppState((currentAppState) => ({
+          ...currentAppState,
+          ...patch,
+        }));
       }}
       icon={SaveFileIcon}
       aria-label={t('menu.saveAsFile')}
@@ -89,11 +100,12 @@ export const OpenFile = () => {
     <MenuItem
       data-testid="open-button"
       onSelect={() => {
-        loadFromJSON(board).then(({ data, fileHandle }) => {
+        loadFromJSON(board).then(({ data, fileHandle, fileName }) => {
           clearAndLoad(data.elements, data.viewport, data.theme);
           setAppState((currentAppState) => ({
             ...currentAppState,
             fileHandle,
+            saveFileName: fileName,
           }));
         });
       }}

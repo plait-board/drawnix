@@ -116,6 +116,7 @@ export const Drawnix: React.FC<DrawnixProps> = ({
       isMobile: md.mobile() !== null,
       isPencilMode: false,
       fileHandle: null,
+      saveFileName: null,
       openDialogType: null,
       openCleanConfirm: false,
       copyTransparent: initialPreference?.copyTransparent ?? false,

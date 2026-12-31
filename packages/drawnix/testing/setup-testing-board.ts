@@ -36,6 +36,7 @@ const createTestingAppState = (overrides: DrawnixTestingAppStateOverrides = {}):
     isMobile: false,
     isPencilMode: false,
     fileHandle: null,
+    saveFileName: null,
     openDialogType: null,
     openCleanConfirm: false,
     copyTransparent: false,

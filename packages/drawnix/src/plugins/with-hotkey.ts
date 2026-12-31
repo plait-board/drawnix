@@ -1,7 +1,7 @@
 import { BoardTransforms, getSelectedElements, PlaitBoard, PlaitPointerType } from '@plait/core';
 import { isHotkey } from 'is-hotkey';
 import { addImage, canCopySelectionAs, copySelectionAsSvg, saveAsSvg } from '../utils/image';
-import { saveAsJSON, saveJSON } from '../data/json';
+import { resolveSaveFileBaseName, resolveSaveStateUpdate, saveAsJSON, saveJSON } from '../data/json';
 import {
   DrawnixBoard,
   DrawnixFreehandPointer,
@@ -45,15 +45,18 @@ export const buildDrawnixHotkeyPlugin = (
           return;
         }
         if (isHotkey(['mod+shift+s'], { byKey: true })(event)) {
-          saveAsJSON(board).then(({ fileHandle }) => {
-            updateAppState({ fileHandle });
+          const { saveFileName } = (board as DrawnixBoard).appState;
+          saveAsJSON(board, resolveSaveFileBaseName(saveFileName)).then(async ({ fileHandle }) => {
+            updateAppState(await resolveSaveStateUpdate(fileHandle, saveFileName));
           });
           event.preventDefault();
           return;
         }
         if (isHotkey(['mod+s'], { byKey: true })(event)) {
-          saveJSON(board, (board as DrawnixBoard).appState.fileHandle).then(({ fileHandle }) => {
-            updateAppState({ fileHandle });
+          const { fileHandle, saveFileName } = (board as DrawnixBoard).appState;
+          const name = resolveSaveFileBaseName(saveFileName);
+          saveJSON(board, fileHandle, name).then(async ({ fileHandle: nextFileHandle }) => {
+            updateAppState(await resolveSaveStateUpdate(nextFileHandle, saveFileName));
           });
           event.preventDefault();
           return;
