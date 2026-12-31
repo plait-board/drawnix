@@ -2,11 +2,7 @@ import { BoardTransforms, getSelectedElements, PlaitBoard, PlaitPointerType } fr
 import { isHotkey } from 'is-hotkey';
 import { addImage, canCopySelectionAs, copySelectionAsSvg, saveAsSvg } from '../utils/image';
 import { resolveSaveFileBaseName } from '../data/json';
-import {
-  isSaveUserAborted,
-  persistBoardToFile,
-  persistBoardToFileAs,
-} from '../utils/save-file';
+import { isSaveUserAborted, persistBoardToFile, persistBoardToFileAs } from '../utils/save-file';
 import {
   DrawnixBoard,
   DrawnixFreehandPointer,
@@ -51,11 +47,7 @@ export const buildDrawnixHotkeyPlugin = (
         }
         if (isHotkey(['mod+shift+s'], { byKey: true })(event)) {
           const { saveFileName } = (board as DrawnixBoard).appState;
-          persistBoardToFileAs(
-            board,
-            saveFileName,
-            resolveSaveFileBaseName(saveFileName)
-          )
+          persistBoardToFileAs(board, saveFileName, resolveSaveFileBaseName(saveFileName))
             .then((patch) => updateAppState(patch))
             .catch((error) => {
               if (!isSaveUserAborted(error)) {
@@ -67,12 +59,7 @@ export const buildDrawnixHotkeyPlugin = (
         }
         if (isHotkey(['mod+s'], { byKey: true })(event)) {
           const { fileHandle, saveFileName } = (board as DrawnixBoard).appState;
-          persistBoardToFile(
-            board,
-            fileHandle,
-            saveFileName,
-            resolveSaveFileBaseName(saveFileName)
-          )
+          persistBoardToFile(board, fileHandle, saveFileName, resolveSaveFileBaseName(saveFileName))
             .then((patch) => updateAppState(patch))
             .catch((error) => {
               if (!isSaveUserAborted(error)) {

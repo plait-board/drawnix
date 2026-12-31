@@ -15,10 +15,7 @@ export const getDefaultName = () => {
   return time.toString();
 };
 
-export const getBaseNameFromFileName = (
-  fileName: string,
-  extension = 'drawnix'
-): string => {
+export const getBaseNameFromFileName = (fileName: string, extension = 'drawnix'): string => {
   const normalized = fileName.trim();
   const suffix = `.${extension}`;
   if (normalized.toLowerCase().endsWith(suffix.toLowerCase())) {
