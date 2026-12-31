@@ -28,6 +28,14 @@
     font-weight: 400;
 }
 
+.drawnix-toast--brief {
+    min-width: 0;
+    padding: 6px 14px;
+    font-size: 13px;
+    box-shadow: var(--toast-shadow, 0 4px 14px #00000014);
+    opacity: 0.96;
+}
+
 .drawnix-toast__description {
     margin-top: 1px;
     color: var(--toast-description-color, var(--color-on-surface));

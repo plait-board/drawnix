@@ -19,6 +19,7 @@ export type DrawnixToast = {
   message: string;
   description?: string;
   type: DrawnixToastType;
+  brief?: boolean;
 };
 
 export const useToast = () => {
@@ -41,6 +42,7 @@ export const useToast = () => {
       message: toastOptions.message,
       description: toastOptions.description,
       type: toastOptions.type || 'info',
+      brief: duration > 0 && duration <= 1500,
     });
 
     if (duration > 0) {
@@ -75,7 +77,9 @@ export const Toast = ({
         <div className="drawnix-toast-wrapper" aria-live="polite" aria-atomic="true">
           <div
             role="status"
-            className={classNames('drawnix-toast', `drawnix-toast--${toast.type}`)}
+            className={classNames('drawnix-toast', `drawnix-toast--${toast.type}`, {
+              'drawnix-toast--brief': toast.brief,
+            })}
           >
             <div className="drawnix-toast__message">{toast.message}</div>
             {toast.description && (

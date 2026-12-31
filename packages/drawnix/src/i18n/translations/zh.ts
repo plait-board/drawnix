@@ -75,6 +75,7 @@ const zhTranslations: Translations = {
   'toast.copyToClipboard.svg': '已将所选项作为 SVG 复制到剪贴板',
   'toast.copyToClipboard.png': '已将所选项作为 PNG 复制到剪贴板',
   'toast.copyToClipboard.mode.transparent': '（透明背景）',
+  'toast.saveFile.success': '已保存',
 
   // Language
   'language.switcher': 'Language',

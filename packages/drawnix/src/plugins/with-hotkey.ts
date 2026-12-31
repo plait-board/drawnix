@@ -1,7 +1,12 @@
 import { BoardTransforms, getSelectedElements, PlaitBoard, PlaitPointerType } from '@plait/core';
 import { isHotkey } from 'is-hotkey';
 import { addImage, canCopySelectionAs, copySelectionAsSvg, saveAsSvg } from '../utils/image';
-import { resolveSaveFileBaseName, resolveSaveStateUpdate, saveAsJSON, saveJSON } from '../data/json';
+import { resolveSaveFileBaseName } from '../data/json';
+import {
+  isSaveUserAborted,
+  persistBoardToFile,
+  persistBoardToFileAs,
+} from '../utils/save-file';
 import {
   DrawnixBoard,
   DrawnixFreehandPointer,
@@ -46,18 +51,34 @@ export const buildDrawnixHotkeyPlugin = (
         }
         if (isHotkey(['mod+shift+s'], { byKey: true })(event)) {
           const { saveFileName } = (board as DrawnixBoard).appState;
-          saveAsJSON(board, resolveSaveFileBaseName(saveFileName)).then(async ({ fileHandle }) => {
-            updateAppState(await resolveSaveStateUpdate(fileHandle, saveFileName));
-          });
+          persistBoardToFileAs(
+            board,
+            saveFileName,
+            resolveSaveFileBaseName(saveFileName)
+          )
+            .then((patch) => updateAppState(patch))
+            .catch((error) => {
+              if (!isSaveUserAborted(error)) {
+                throw error;
+              }
+            });
           event.preventDefault();
           return;
         }
         if (isHotkey(['mod+s'], { byKey: true })(event)) {
           const { fileHandle, saveFileName } = (board as DrawnixBoard).appState;
-          const name = resolveSaveFileBaseName(saveFileName);
-          saveJSON(board, fileHandle, name).then(async ({ fileHandle: nextFileHandle }) => {
-            updateAppState(await resolveSaveStateUpdate(nextFileHandle, saveFileName));
-          });
+          persistBoardToFile(
+            board,
+            fileHandle,
+            saveFileName,
+            resolveSaveFileBaseName(saveFileName)
+          )
+            .then((patch) => updateAppState(patch))
+            .catch((error) => {
+              if (!isSaveUserAborted(error)) {
+                throw error;
+              }
+            });
           event.preventDefault();
           return;
         }

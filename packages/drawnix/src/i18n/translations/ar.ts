@@ -81,6 +81,7 @@ const arTranslations: Translations = {
   'toast.copyToClipboard.svg': 'تم نسخ العناصر المحددة كـ SVG إلى الحافظة',
   'toast.copyToClipboard.png': 'تم نسخ العناصر المحددة كـ PNG إلى الحافظة',
   'toast.copyToClipboard.mode.transparent': '(خلفية شفافة)',
+  'toast.saveFile.success': 'تم الحفظ',
 
   // Menu items
   'menu.open': 'فتح',

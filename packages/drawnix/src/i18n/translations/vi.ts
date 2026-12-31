@@ -75,6 +75,7 @@ const viTranslations: Translations = {
   'toast.copyToClipboard.svg': 'Đã sao chép các mục đã chọn dưới dạng SVG vào bộ nhớ tạm',
   'toast.copyToClipboard.png': 'Đã sao chép các mục đã chọn dưới dạng PNG vào bộ nhớ tạm',
   'toast.copyToClipboard.mode.transparent': '(Nền trong suốt)',
+  'toast.saveFile.success': 'Đã lưu',
   // Language
   'language.switcher': 'Ngôn ngữ',
   'language.chinese': '中文',

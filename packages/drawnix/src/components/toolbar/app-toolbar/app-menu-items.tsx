@@ -1,13 +1,12 @@
 import { ExportImageIcon, GithubIcon, OpenFileIcon, SaveFileIcon, TrashIcon } from '../../icons';
 import { useBoard, useListRender } from '@plait-board/react-board';
 import { BoardTransforms, PlaitBoard, PlaitElement, PlaitTheme, Viewport } from '@plait/core';
+import { loadFromJSON, resolveSaveFileBaseName } from '../../../data/json';
 import {
-  loadFromJSON,
-  resolveSaveFileBaseName,
-  resolveSaveStateUpdate,
-  saveAsJSON,
-  saveJSON,
-} from '../../../data/json';
+  isSaveUserAborted,
+  persistBoardToFile,
+  persistBoardToFileAs,
+} from '../../../utils/save-file';
 import MenuItem from '../../menu/menu-item';
 import MenuItemLink from '../../menu/menu-item-link';
 import { saveAsPng, saveAsSvg } from '../../../utils/image';
@@ -31,13 +30,22 @@ export const SaveToFile = () => {
     <MenuItem
       data-testid="save-button"
       onSelect={async () => {
-        const name = resolveSaveFileBaseName(appState.saveFileName);
-        const { fileHandle } = await saveJSON(board, appState.fileHandle, name);
-        const patch = await resolveSaveStateUpdate(fileHandle, appState.saveFileName);
-        setAppState((currentAppState) => ({
-          ...currentAppState,
-          ...patch,
-        }));
+        try {
+          const patch = await persistBoardToFile(
+            board,
+            appState.fileHandle,
+            appState.saveFileName,
+            resolveSaveFileBaseName(appState.saveFileName)
+          );
+          setAppState((currentAppState) => ({
+            ...currentAppState,
+            ...patch,
+          }));
+        } catch (error) {
+          if (!isSaveUserAborted(error)) {
+            throw error;
+          }
+        }
       }}
       icon={SaveFileIcon}
       aria-label={t('menu.saveFile')}
@@ -57,16 +65,22 @@ export const SaveAsFile = () => {
     <MenuItem
       data-testid="save-as-button"
       onSelect={async () => {
-        const { saveFileName } = appState;
-        const { fileHandle } = await saveAsJSON(
-          board,
-          resolveSaveFileBaseName(saveFileName)
-        );
-        const patch = await resolveSaveStateUpdate(fileHandle, saveFileName);
-        setAppState((currentAppState) => ({
-          ...currentAppState,
-          ...patch,
-        }));
+        try {
+          const { saveFileName } = appState;
+          const patch = await persistBoardToFileAs(
+            board,
+            saveFileName,
+            resolveSaveFileBaseName(saveFileName)
+          );
+          setAppState((currentAppState) => ({
+            ...currentAppState,
+            ...patch,
+          }));
+        } catch (error) {
+          if (!isSaveUserAborted(error)) {
+            throw error;
+          }
+        }
       }}
       icon={SaveFileIcon}
       aria-label={t('menu.saveAsFile')}
