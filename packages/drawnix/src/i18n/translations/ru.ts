@@ -75,6 +75,7 @@ const ruTranslations: Translations = {
   'toast.copyToClipboard.svg': 'Выбранные элементы скопированы в буфер обмена как SVG',
   'toast.copyToClipboard.png': 'Выбранные элементы скопированы в буфер обмена как PNG',
   'toast.copyToClipboard.mode.transparent': '(Прозрачный фон)',
+  'toast.saveFile.success': 'Сохранено',
   // Language
   'language.switcher': 'Language',
   'language.chinese': '中文',

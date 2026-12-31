@@ -78,6 +78,7 @@ export interface Translations {
   'toast.copyToClipboard.svg': string;
   'toast.copyToClipboard.png': string;
   'toast.copyToClipboard.mode.transparent': string;
+  'toast.saveFile.success': string;
 
   // Language
   'language.switcher': string;

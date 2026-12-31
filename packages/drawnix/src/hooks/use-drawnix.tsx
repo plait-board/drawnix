@@ -76,6 +76,7 @@ export type DrawnixState = {
   isMobile: boolean;
   isPencilMode: boolean;
   fileHandle: DrawnixFileHandle;
+  saveFileName: string | null;
   openDialogType: DialogType | null;
   openCleanConfirm: boolean;
   copyTransparent: boolean;

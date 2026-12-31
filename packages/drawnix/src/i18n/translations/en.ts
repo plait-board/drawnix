@@ -74,6 +74,7 @@ const enTranslations: Translations = {
   'toast.copyToClipboard.svg': 'Copied selected items as SVG to clipboard',
   'toast.copyToClipboard.png': 'Copied selected items as PNG to clipboard',
   'toast.copyToClipboard.mode.transparent': '(Transparent background)',
+  'toast.saveFile.success': 'Saved',
   // Language
   'language.switcher': 'Language',
   'language.chinese': '中文',
